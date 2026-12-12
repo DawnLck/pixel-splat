@@ -1,6 +1,43 @@
-MIT License
+MIT 许可 + 附加归属条款
+MIT License with Attribution Addendum
 
 Copyright (c) 2026 DawnLck
+
+本作品（pixel-splat 的技能包、引擎、脚本、文档与示例）按下面两部分授权：
+MIT 许可，以及「附加归属条款」。两者共同构成完整的授权；如果你不能接受
+附加归属条款，就不能使用本作品。
+
+仓库里的第三方内容（three.js、两个猫模型）各自保留原有许可，不受本文件影响，
+清单见 README 的「第三方内容」一节。
+
+
+—— 附加归属条款 ——
+
+1. 再分发、改编，或把本作品的任何部分（代码、文档、示例、素材）并入别的项目时，
+   必须在该项目的文档、README 或随附的 NOTICE 里保留下面这行署名：
+
+       pixel-splat — https://github.com/DawnLck/pixel-splat
+
+   放在「第三方内容 / 致谢 / 依赖」之类的清单里即可。
+
+2. 用本作品（包括用它生成的图像、动画、视频）公开发表作品时，请在作品的说明、
+   页面或发布帖里注明它由 pixel-splat 生成或制作，并给出上面的地址。
+
+3. 以上两条只要求「来源」被提到，不要求你的作品也按本许可发布——
+   你对自己做出来的东西可以任意选择许可。
+
+English summary of the addendum (the Chinese text above governs):
+  1. If you redistribute, adapt, or incorporate any part of this work, keep the
+     line "pixel-splat — https://github.com/DawnLck/pixel-splat" in your docs,
+     README or NOTICE file.
+  2. If you publish work made with it (including images, animations or videos
+     it generates), say that it was made with pixel-splat and link to the
+     address above.
+  3. This is an attribution requirement only; your own work may be licensed
+     however you like.
+
+
+—— MIT 许可 ——
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
