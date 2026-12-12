@@ -34,11 +34,11 @@ const PIG = pigments({
 });
 
 const CAM = [8.67, 1.47, 7.71];             // 机位（update 里算猫眼睛的朝向要用）
-// 黑猫用哪一版：默认是新的模型版（cat-model2.js，J-Toastie 的猫 + 合成步态）；?cat=old 是之前的方块猫（cat-model.js，Quaternius）；
-// ?cat=sprite 是 2.5D 精灵图版（cat-sprite25.js：用户生成的黑猫剪影图挤出厚度）；?cat=sprite-old 是之前那张平面精灵图版；
+// 黑猫用哪一版：默认是 2.5D 精灵图版（cat-sprite25.js：用户生成的黑猫剪影图挤出厚度）；?cat=model2 是模型版（cat-model2.js，
+// J-Toastie 的猫 + 合成步态，腿偏长）；?cat=old 是之前的方块猫（cat-model.js，Quaternius）；?cat=sprite-old 是之前那张平面精灵图版；
 // ?cat=0 关掉（回归对比用——和没有猫的旧基线逐像素比）
 const CAT_Q = typeof location === 'undefined' ? '' : location.search;
-const CAT_MODE = /(?:^|[?&])cat=sprite-old(?:&|$)/.test(CAT_Q) ? 'sprite-old' : /(?:^|[?&])cat=sprite(?:&|$)/.test(CAT_Q) ? 'sprite' : /(?:^|[?&])cat=old(?:&|$)/.test(CAT_Q) ? 'old' : /(?:^|[?&])cat=0(?:&|$)/.test(CAT_Q) ? 'off' : 'model2';
+const CAT_MODE = /(?:^|[?&])cat=sprite-old(?:&|$)/.test(CAT_Q) ? 'sprite-old' : /(?:^|[?&])cat=sprite(?:&|$)/.test(CAT_Q) ? 'sprite' : /(?:^|[?&])cat=model2(?:&|$)/.test(CAT_Q) ? 'model2' : /(?:^|[?&])cat=old(?:&|$)/.test(CAT_Q) ? 'old' : /(?:^|[?&])cat=0(?:&|$)/.test(CAT_Q) ? 'off' : 'sprite';
 
 export default {
   name: '雨后便利店',
@@ -394,7 +394,7 @@ export default {
     mark('光晕');
 
     // —— 黑猫 ——
-    // 三版实现，?cat= 切换（见文件开头）：模型版（默认，真 3D）、2.5D 精灵图版（默认的 ?cat=sprite）和之前的平面精灵图版。
+    // 三版实现，?cat= 切换（见文件开头）：2.5D 精灵图版（默认）、模型版（?cat=model2，真 3D）和之前的平面精灵图版（?cat=sprite-old）。
     // 共同点：
     //   · 全部自发光、反照率 0：烘焙光照是按位置算的，猫走了就错了；黑猫在夜里本来也是一个剪影
     //   · noCast：不进遮挡图。遮挡图只在建场景时算一次，猫进了图就会在起点留下一个不动的影子
@@ -410,7 +410,7 @@ export default {
 
     // 模型版（真 3D）：tools/glb-to-frames.mjs 把一只带骨骼的猫采成 16 帧 × 约 5200 个泼溅（每一帧都是同一批点——同一个三角形 + 同一组重心坐标——
     // 所以帧间可以插值，腿是连续摆的），外加两只眼睛每帧的位置。
-    //   · D = CATM2（默认）：models/jtoastie-cat-2024.glb，作者 J-Toastie，Poly Pizza https://poly.pizza/m/8GJbfM8R1A ，许可 CC-BY 3.0。
+    //   · D = CATM2（?cat=model2）：models/jtoastie-cat-2024.glb，作者 J-Toastie，Poly Pizza https://poly.pizza/m/8GJbfM8R1A ，许可 CC-BY 3.0。
     //     模型没有动画，走路是脚本用它的骨骼合成的步态（--gait walk）。署名按用户要求只写在这个文件和 cat-model2.js 的注释里，页面不显示。
     //   · D = CATM（?cat=old）：models/quaternius-cat-2023.glb，作者 Quaternius，https://poly.pizza/m/qKICY6xla2 ，许可 CC0。
     const catModel = (D) => {

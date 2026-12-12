@@ -83,13 +83,13 @@ docs/                        本文件用到的原理配图与截图
 
 ![实时预览界面](docs/shot-preview-ui.png)
 
-黑猫有四个版本，用网址参数切换（`?cat=…`，加在 `serve.mjs` 打开的地址后面，或 `check.mjs --query "cat=sprite"`）：
+黑猫有四个版本，用网址参数切换（`?cat=…`，加在 `serve.mjs` 打开的地址后面，或 `check.mjs --query "cat=sprite"`）。默认是 2.5D 精灵图版——四个版本里它的腿最短、比例最像猫；模型版（`?cat=model2`）是真 3D 的，但那只模型的腿偏长。
 
 | 参数 | 版本 |
 |---|---|
-| （不给） | 3D 模型版（`models/jtoastie-cat-2024.glb` + 合成步态） |
+| （不给） / `?cat=sprite` | 2.5D 精灵图版（剪影图挤出厚度） |
+| `?cat=model2` | 3D 模型版（`models/jtoastie-cat-2024.glb` + 合成步态） |
 | `?cat=old` | 3D 模型版（`models/quaternius-cat-2023.glb` 自带的 Walk 片段） |
-| `?cat=sprite` | 2.5D 精灵图版（剪影图挤出厚度） |
 | `?cat=sprite-old` | 平面精灵图版 |
 | `?cat=0` | 关掉猫（回归对比用） |
 
@@ -114,7 +114,7 @@ docs/                        本文件用到的原理配图与截图
 | 内容 | 作者 | 许可 | 位置 |
 |---|---|---|---|
 | three.js r187 | three.js authors | MIT（许可文件随包） | `skills/pixel-splat/assets/lib/three/`、`examples/convenience-store/lib/three/` |
-| 猫模型 `jtoastie-cat-2024.glb` | J-Toastie，<https://poly.pizza/m/8GJbfM8R1A> | CC-BY 3.0 | `examples/convenience-store/models/` |
-| 猫模型 `quaternius-cat-2023.glb` | Quaternius，<https://poly.pizza/m/qKICY6xla2> | CC0 | `examples/convenience-store/models/` |
+| 猫模型 `jtoastie-cat-2024.glb` | J-Toastie，<https://poly.pizza/m/8GJbfM8R1A> | CC-BY 3.0 | `examples/convenience-store/models/`（`?cat=model2` 用） |
+| 猫模型 `quaternius-cat-2023.glb` | Quaternius，<https://poly.pizza/m/qKICY6xla2> | CC0 | `examples/convenience-store/models/`（`?cat=old` 用） |
 
 便利店场景里的其它内容（店面、街道、道具、两只精灵图版的猫）都是代码生成的原创内容。
