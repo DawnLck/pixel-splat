@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素泼溅 · 场景</title>
+<link rel="icon" href="data:,">
+<!-- three r187 与引擎库都在 lib/ 里，离线可跑。ES 模块需要 http 服务，不能直接双击打开：
+     node <skill>/scripts/serve.mjs --root <这个目录> -->
+<script type="importmap">{ "imports": { "three": "../../lib/three/three.module.js", "splatkit/": "../../lib/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<!-- 场景只管「长什么样」：palette / camera / build。界面、键盘、抓帧钩子都在 splatkit-harness.js 里 -->
+<script type="module">
+  import { startHarness } from 'splatkit/splatkit-harness.js';
+  import scene from './scene.js';
+  startHarness(scene);
+</script>
+</body>
+</html>

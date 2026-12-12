@@ -1,0 +1,20 @@
+A sprite sheet of one black cat walking, drawn as 8 frames in a 4×2 grid of equal square panels on a 2:1 canvas, read left to right, top row then bottom row, thin light-grey panel borders. Every panel shows the same cat in strict side view, in profile, facing left, and every panel is a DIFFERENT phase of one continuous walk cycle, evenly spaced at 1/8 of the cycle apart (panel 1 = phase 0, panel 8 = phase 7/8, and panel 8 flows back into panel 1).
+
+The cat is a flat solid black silhouette with clean crisp edges. The two legs on the far side of the body (the ones further from the viewer) and the far ear are drawn in dark grey (#3a3a3a), clearly lighter than the body but still dark; the near-side legs are pure black. One small bright green eye. No shading, no outline, no texture.
+
+In every panel the cat is the same size, stands on the same ground line at the same height, and is centred the same way; the body length, head height and tail length stay the same. Plain pure white background with nothing else in the panels, flat even lighting.
+
+Walk cycle (a cat walks in a lateral sequence: each paw touches down a quarter of a cycle after the previous one, and each paw stays on the ground for about 60% of the cycle):
+· near hind paw touches down at phase 0, near front paw at 1/4, far hind paw at 1/2, far front paw at 3/4.
+· A paw on the ground moves backwards under the body; a paw in the air is lifted clear of the ground (a visible gap under it) and swings forwards.
+
+Panel 1 (phase 0): near hind leg stretched forwards, paw just touching the ground ahead of the hip; near front leg vertical under the shoulder; far hind leg stretched backwards, paw still on the ground behind the hip; far front leg angled forwards, paw on the ground ahead of the shoulder.
+Panel 2 (phase 1/8): near hind leg planted, moving back; near front leg lifted off the ground behind the shoulder, starting to swing forwards; far hind leg lifted off the ground behind the hip, starting to swing forwards; far front leg vertical under the shoulder.
+Panel 3 (phase 2/8): near hind leg planted, angled backwards; near front leg stretched forwards, paw just touching the ground ahead of the shoulder; far hind leg lifted, passing under the belly; far front leg planted, angled backwards.
+Panel 4 (phase 3/8): near hind leg planted, angled further backwards; near front leg planted, angled forwards; far hind leg lifted, reaching forwards, about to land; far front leg lifted off the ground behind the shoulder.
+Panel 5 (phase 4/8): near hind leg vertical under the hip; near front leg planted, angled forwards; far hind leg stretched forwards, paw just touching the ground ahead of the hip; far front leg lifted, passing under the chest.
+Panel 6 (phase 5/8): near hind leg lifted off the ground behind the hip, starting to swing forwards; near front leg planted, vertical under the shoulder; far hind leg planted, moving back; far front leg lifted, reaching forwards, about to land.
+Panel 7 (phase 6/8): near hind leg lifted, passing under the belly; near front leg planted, angled backwards; far hind leg planted, angled backwards; far front leg stretched forwards, paw just touching the ground ahead of the shoulder.
+Panel 8 (phase 7/8): near hind leg lifted, reaching forwards, about to land; near front leg lifted off the ground behind the shoulder; far hind leg planted, angled further backwards; far front leg planted, angled forwards.
+
+Secondary motion, small but present: the head dips slightly each time a front paw lands, the tip of the tail sways a little, the back line stays almost level. All four paws are on the ground in panels 1, 3, 5 and 7 (two paws just touching down); in panels 2, 4, 6 and 8 at least one paw is clearly lifted off the ground.

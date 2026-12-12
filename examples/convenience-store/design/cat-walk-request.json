@@ -1,0 +1,9 @@
+{
+  "requests": [
+    {
+      "prompt": "A sprite sheet of one black cat walking, drawn as 8 frames in a 4×2 grid of equal square panels on a 2:1 canvas, read left to right, top row then bottom row. Each panel shows the same cat in strict side view, in profile, facing left, one frame of a continuous walk cycle: the legs move through contact, passing and extended positions, the tail held in a relaxed curve behind, the head level. The cat is solid black with a clean crisp silhouette and two small bright green eyes. In every panel the cat is the same size, stands on the same ground line at the same height, and is centred the same way. Plain pure white background with nothing else in the panels, flat even lighting, crisp edges.",
+      "aspect_ratio": "2:1",
+      "output_file": "cat-walk-sheet"
+    }
+  ]
+}
