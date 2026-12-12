@@ -6,6 +6,8 @@
 
 > A small engine + workflow for building 3D scenes that look like hand-pixelled pixel art. Surfaces are sampled into hard-edged splats at a density chosen per screen pixel from the camera, lit by baked point lights, snapped to the pixel grid, then quantized to a fixed palette with ordered dither and upscaled with nearest-neighbour. Everything is generated in code from a seed, so stills are bit-reproducible. Node ≥ 22 + Chrome, no `npm install`.
 
+![便利店示例成片](docs/shot-convenience-store.png)
+
 ## 快速开始
 
 需要 Node.js ≥ 22 和 Chrome / Chromium（用 `--chrome <路径>` 或环境变量 `CHROME_PATH` 指定），浏览器要支持 WebGL2。不需要 `npm install`。
@@ -27,6 +29,30 @@ node skills/pixel-splat/scripts/capture.mjs --project examples/convenience-store
 node skills/pixel-splat/scripts/new-project.mjs my-scene
 ```
 
+## 原理
+
+一张图从 `scene.js` 到屏幕上的像素块，中间走七步：
+
+![管线](docs/pipeline.png)
+
+其中三步决定了「像不像像素画」；场景里有水面时，还会多画一遍。
+
+**像素吸附。** 每个泼溅挪到最近的像素中心、画成 `k×k` 的方块，轮廓的阶梯才是直的。
+
+![像素吸附前后](docs/snap.png)
+
+**密度兜底。** 密度不够时，吸附会把每个泼溅放大成更大的块把底盖住——宁可那一块粗一点也不露底。
+
+![密度兜底](docs/density.png)
+
+**调色板量化。** 每个像素只允许落在调色板里；两个候选色之间用 8×8 Bayer 矩阵抖动。
+
+![调色板量化与抖动](docs/quantize.png)
+
+**水面与倒影。** 有水面时多画一遍：场景关于水面镜像存成一张纹理，水面泼溅按屏幕坐标去取它。
+
+![水面与倒影](docs/water.png)
+
 ## 目录
 
 ```
@@ -40,13 +66,22 @@ skills/pixel-splat/          技能包本体
                              （lib/ 下是零依赖的 Chrome 驱动与 PNG 编解码）
 
 examples/convenience-store/  示例场景：雨后夜晚的便利店
+docs/                        本文件用到的原理配图与截图
 ```
 
 每个工程自带一份 `lib/`（引擎 + three），所以拷走一个工程目录就能独立跑。
 
+模板工程 `assets/templates/scene/`（礁石灯塔）跑出来的成片：
+
+![模板场景成片](docs/shot-lighthouse.png)
+
 ## 示例：便利店
 
 `examples/convenience-store/` 是一个 1.21M 泼溅（1280×720）的夜景：门面、店内货架、路面水洼与倒影、路灯、贩卖机、一只走过的黑猫。它把引擎里能用的东西都用了一遍——按视距分配密度、烘焙光照 + 投影 + 遮蔽、高光、天空渐变、水面与倒影、调色板量化、会走动的角色。
+
+实时预览（`serve.mjs`）带一个很轻的界面：左上角是帧率、泼溅数和像素倍率，底部是操作提示——`G` 换像素倍率、空格暂停、`R` 回正、`H` 隐藏界面，鼠标拖动 / 滚轮改机位。
+
+![实时预览界面](docs/shot-preview-ui.png)
 
 黑猫有四个版本，用网址参数切换（`?cat=…`，加在 `serve.mjs` 打开的地址后面，或 `check.mjs --query "cat=sprite"`）：
 
@@ -68,7 +103,7 @@ examples/convenience-store/  示例场景：雨后夜晚的便利店
 - **改引擎**（`assets/lib/`）：示例场景就是回归用例。除非是有意改画风，否则改造前后的成片应该逐像素相同——`check.mjs --png` 出图，用任意 PNG 逐像素比对工具对一下。改完记得把 `assets/lib/` 同步到 `examples/convenience-store/lib/`。
 - **加功能**：先看 `references/api.md` 里现有的接口能不能做到；确实要动引擎的，说明为什么要放在引擎里而不是场景里。
 
-引擎目前只出单帧 PNG（`--t` 可以给多个时刻各出一帧），没有序列帧 / 视频导出，也没有循环对齐、调试视图、图层隔离、描边这些开发期的功能。
+引擎目前只出单帧 PNG（`--t` 可以给多个时刻各出一帧），没有序列帧 / 视频导出，也没有循环对齐、图层隔离、描边这些开发期的功能；调试视图只留了一个 `?view=refl`（看倒影纹理）。
 
 ## 许可
 
